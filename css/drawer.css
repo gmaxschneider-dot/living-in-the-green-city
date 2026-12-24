@@ -1,0 +1,129 @@
+/* ==========================================================================
+   drawer.css: Quellen-Drawer
+   --------------------------------------------------------------------------
+   Flache Lime-Fläche, rechtwinklig, ohne Rahmen und ohne Schatten.
+   Mono-Schrift, schwarzer Text. Gleitet von links in den freien Rand
+   (.is-side) oder als Panel von unten (.is-bottom). Die Gleitdauer kommt
+   aus menu.css (--menu-time), bei "Bewegung reduzieren" praktisch 0.
+   ========================================================================== */
+
+.source-drawer {
+  position: fixed;
+  z-index: 45;   /* über der Seite, unter dem Menü */
+  padding: 1rem 1.25rem 1.4rem;
+  overflow-y: auto;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  visibility: hidden;
+  transition: transform var(--menu-time, 0.5s) var(--menu-curve, ease),
+              visibility 0s linear var(--menu-time, 0.5s);
+}
+/* Der Drawer selbst bekommt per Skript den Fokus: kein Fokus-Look auf der ganzen Fläche */
+.source-drawer:focus,
+.source-drawer:focus-visible {
+  outline: none;
+  background: var(--lime);
+  text-decoration: none;
+}
+/* Fokus auf Lime ist als Lime-Fläche unsichtbar: hier schwarz mit weisser Schrift */
+.source-drawer a:focus-visible,
+.source-drawer button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Seitlich: von links in den Rand ----------
+   position: absolute = an der Stelle der Seite verankert, wandert beim Scrollen mit dem Text mit. */
+.source-drawer.is-side {
+  position: absolute;
+  left: 0;
+  transform: translateX(-100%);
+  max-height: calc(100vh - 5.5rem);   /* oben Platz für den Sprachschalter */
+}
+
+/* ---------- Von unten (schmaler Bildschirm oder Quelle im Einstieg) ---------- */
+.source-drawer.is-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 42vh;
+  padding-left: var(--edge-left);
+  padding-right: var(--gutter);
+  transform: translateY(100%);
+}
+.source-drawer.is-bottom > * {
+  max-width: 40rem;
+}
+
+/* ---------- Kopfzeile: nur das Schliessen-Kreuz, rechts ---------- */
+.source-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+.source-close {
+  display: grid;
+  place-items: center;
+  /* Klickfläche 44 x 44 px (Touch). Negative Ränder gleichen den Zuwachs aus,
+     damit das Kreuz an derselben Stelle steht und der Inhalt nicht verrutscht. */
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.375rem -0.875rem -0.375rem 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.source-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.source-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Inhalt ---------- */
+.source-apa {
+  margin: 0 0 1rem;
+  text-align: left;
+  hyphens: none;
+}
+.source-link,
+.source-bib {
+  display: block;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.source-link {
+  margin-bottom: 1rem;
+}
+.source-link:hover,
+.source-bib:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.source-bib {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.source-bib svg {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+}
+
+/* ---------- Offen (steht am Ende, damit es die Startposition oben überschreibt) ---------- */
+.source-drawer.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--menu-time, 0.5s) var(--menu-curve, ease), visibility 0s;
+}

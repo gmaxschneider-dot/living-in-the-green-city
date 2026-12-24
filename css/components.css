@@ -1,0 +1,205 @@
+/* ==========================================================================
+   components.css: Bausteine (Labels, Titel im Text, Quellenlinks, Listen, Footer)
+   --------------------------------------------------------------------------
+   Keine Rahmen, keine Schatten, keine runden Ecken.
+   Lime nur als flache Fläche hinter schwarzem Text, nie als Textfarbe.
+   ========================================================================== */
+
+/* ---------- Titel im Text ---------- */
+.section h2 {
+  font-size: clamp(2.6rem, 3.6vw + 1rem, 4.4rem);
+  margin-bottom: 2rem;
+}
+
+.subsection h3 {
+  font-size: clamp(2rem, 2.4vw + 1rem, 3rem);
+  margin-bottom: 1.6rem;
+}
+
+/* Sammelüberschrift "Critical Analysis" hat keinen eigenen Text: weniger Abstand */
+#analysis > h2 {
+  margin-bottom: 0;
+}
+
+/* Zwischentitel (h4): Archivo, schmal, normale Gross-/Kleinschreibung.
+   Erscheinen NICHT im Menü. */
+.section h4 {
+  margin: 2.6rem 0 0.8rem;
+  font-size: clamp(1.4rem, 0.7vw + 1.1rem, 1.7rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* ---------- Quellenverweise im Text (a.cite) ----------
+   Dezent unterstrichen, damit sie den Lesefluss möglichst wenig stören.
+   Hover: Lime-Fläche hinter schwarzem Text. */
+a.cite {
+  -webkit-hyphens: none;  /* Präfix nötig, sonst erbt Safari das "auto" des Absatzes */
+  hyphens: none;        /* Quellenverweise werden nicht getrennt */
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(0, 0, 0, 0.55);   /* ca. 4:1 Kontrast auf Weiss (mind. 3:1 für Nicht-Text) */
+}
+a.cite:hover {
+  background: var(--lime);
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- Nummerierte Liste der vier Instrumente (VORSCHLAG, siehe Kommentar im HTML) ---------- */
+ol.instruments {
+  list-style: none;
+  margin: 0 0 1.6em;
+  padding: 0;
+  counter-reset: instrument;
+}
+ol.instruments li {
+  position: relative;
+  margin: 0 0 0.9em;
+  padding-left: 2.6rem;
+  counter-increment: instrument;
+}
+ol.instruments li::before {
+  content: counter(instrument, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;    /* ca. 13 px (vorher 11.5 px) */
+  /* Gleiche Zeilenhöhe wie der Fliesstext: die Nummer steht so auf der Höhe der ersten Zeile,
+     egal wie gross der Fliesstext gerade ist (er wächst mit der Fensterbreite). */
+  line-height: calc(var(--text-size) * var(--text-leading));
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Funktionaler Linkpfeil ("References") ---------- */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25em 0.5em 0.25em 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.more-link:hover {
+  background: var(--lime);
+}
+.more-link svg {
+  width: 1.4em;
+  height: 0.8em;
+  flex: none;
+}
+
+/* ---------- Platzhalter: sichtbar markiert, damit nichts in die Abgabe gerät ----------
+   Schwarze Fläche mit weissem Text (bewusst NICHT Lime, damit es auffällt). */
+.placeholder-tag {
+  display: inline-block;
+  padding: 0 0.4em;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Footer (Schritt 1: statisch; Vorhang-Effekt kommt in Schritt 7) ---------- */
+.site-footer {
+  position: relative;
+  z-index: 2;           /* über der Pixelspur */
+  background: var(--lime);
+  color: var(--ink);
+  padding: clamp(3rem, 8vh, 5rem) 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.site-footer .footer-inner {
+  margin-left: var(--edge-left);
+  margin-right: var(--gutter);
+  max-width: 44rem;
+}
+.site-footer p {
+  margin: 0 0 1rem;
+}
+.site-footer .footer-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+/* Zwei Spalten: links Name und Projekt, rechts die Links */
+.site-footer .footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+}
+.site-footer .footer-about p:last-child {
+  margin-bottom: 0;
+}
+/* Links wie im Menü: eine Zeile pro Link, Beschriftung links, Pfeil rechts, ganze Zeile klickbar */
+.site-footer .footer-links {
+  list-style: none;
+  margin: -0.35rem 0 0;    /* erste Zeile auf Höhe des Namens */
+  padding: 0;
+}
+.site-footer .footer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -0.75rem;
+  padding: 0.35rem 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-footer .footer-links svg {
+  flex: none;
+  width: 1.4em;
+  height: 0.8em;
+}
+.site-footer .footer-links a:hover,
+.site-footer .footer-links a:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.site-footer .ai-line {
+  font-size: 0.875rem;  /* ca. 14 px (vorher 12 px, zu klein zum Lesen) */
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .site-footer .footer-inner { margin-left: var(--gutter); }
+  .site-footer .footer-columns { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .footer-links a { min-height: 2.75rem; }   /* 44 px für den Finger */
+}
+
+/* ---------- Skip-Link ("Skip to main text") ----------
+   Erstes Element der Seite. Unsichtbar ausserhalb des Fensters, bis er per Tab den Fokus bekommt:
+   dann oben links, schwarze Fläche, weisse Space Mono, eckig, ohne Schatten. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;          /* über Menü-Knopf (60) und Menü (50) */
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-100%);
+}
+/* Fokus: hereinholen. Der allgemeine Fokus-Stil (Lime) wird hier bewusst überschrieben. */
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  background: var(--ink);
+  color: var(--paper);
+}

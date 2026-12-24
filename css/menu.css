@@ -1,0 +1,172 @@
+/* ==========================================================================
+   menu.css: Menü-Knopf, Seitenmenü von rechts, Verschiebung der Seite
+   --------------------------------------------------------------------------
+   Flache Flächen, keine Rahmen, keine Schatten, keine runden Ecken.
+   Menü = schwarze Fläche mit weisser Schrift. Aktiver Punkt = Lime-Fläche
+   hinter schwarzem Text. Die Verschiebung der Seite (--menu-shift) berechnet
+   js/menu.js passend zur Fenstergrösse.
+   ========================================================================== */
+
+:root {
+  --menu-w: min(300px, 85vw);                  /* Breite des Menüs */
+  --menu-time: 0.5s;                           /* Dauer des Einfahrens */
+  --menu-curve: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Wer "Bewegung reduzieren" eingestellt hat: praktisch ohne Gleiten, kein Ein-/Ausblenden */
+@media (prefers-reduced-motion: reduce) {
+  :root { --menu-time: 0.01s; }
+  .menu-button,
+  .menu-button.is-hidden { transition: none; }
+}
+
+/* ---------- Menü-Knopf (oben rechts, fixiert) ---------- */
+.menu-button {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border: none;
+  background: none;     /* keine Box: nur die drei Striche */
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-button svg {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  shape-rendering: crispEdges;   /* gerade, scharfe Striche */
+}
+/* Zu: Hamburger sichtbar. Offen: Kreuz sichtbar. */
+.menu-button .icon-close { display: none; }
+.menu-button[aria-expanded="true"] .icon-burger { display: none; }
+.menu-button[aria-expanded="true"] .icon-close { display: block; shape-rendering: auto; }
+/* Nicht verfügbar (Einstieg) oder weggescrollt (Handy): unsichtbar und nicht fokussierbar */
+.menu-button {
+  transition: opacity 0.3s ease, visibility 0s;
+}
+.menu-button.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+/* Hover: nur etwas blasser (keine Fläche) */
+.menu-button:hover {
+  opacity: 0.55;
+}
+/* Offen: Der Knopf sitzt auf dem schwarzen Menü, daher weisse Striche */
+.menu-button[aria-expanded="true"] {
+  color: var(--paper);
+}
+.menu-button[aria-expanded="true"]:hover {
+  opacity: 0.55;
+}
+
+/* ---------- Menü-Fläche ---------- */
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: var(--menu-w);
+  padding: 5.8rem 1.5rem 2.5rem;
+  overflow-y: auto;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateX(100%);
+  visibility: hidden;   /* geschlossen: nicht sichtbar und nicht fokussierbar */
+  transition: transform var(--menu-time) var(--menu-curve),
+              visibility 0s linear var(--menu-time);
+}
+html.menu-open .menu {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--menu-time) var(--menu-curve), visibility 0s;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menüpunkt: Nummer links, Beschriftung rechts (Space Mono, Versalien) */
+.menu a {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  align-items: baseline;
+  margin: 0 -0.75rem;
+  padding: 0.55rem 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.menu a:hover,
+.menu a.is-active {
+  background: var(--lime);
+  color: var(--ink);
+}
+.menu a.is-active {
+  font-weight: 700;
+}
+
+/* Tastatur-Fokus im Menü: muss sich von Hover und aktivem Punkt (beide Lime) unterscheiden.
+   Daher keine Lime-Fläche, sondern ein weisser Rahmen (2 px, nach innen versetzt).
+   Nur bei :focus-visible (Tab), nicht bei Mausklick. */
+.menu a:focus-visible {
+  background: transparent;
+  color: var(--paper);
+  outline: 2px solid var(--paper);
+  outline-offset: -2px;
+}
+/* Fokus auf dem aktiven Punkt: Lime-Fläche bleibt, Rahmen schwarz (weiss wäre auf Lime kaum sichtbar) */
+.menu a.is-active:focus-visible {
+  background: var(--lime);
+  color: var(--ink);
+  outline-color: var(--ink);
+}
+
+/* Unterpunkte: eingerückt unter ihrem Hauptpunkt, etwas kleiner */
+.menu .menu-sub a {
+  display: block;
+  padding-left: calc(0.75rem + 2.2rem);
+  font-size: 0.78rem;
+}
+
+/* Verweis auf die Bibliografie-Unterseite, etwas abgesetzt */
+.menu .menu-external {
+  margin-top: 1.8rem;
+}
+
+/* ---------- Unsichtbare Fläche: Klick daneben schliesst das Menü ---------- */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+}
+html.menu-open .menu-scrim {
+  display: block;
+}
+
+/* ---------- Verschiebung der Seite ----------
+   Nur wenn js/menu.js "menu-shifts" setzt (genug Platz). Sonst überlagert das Menü.
+   Der Footer wandert mit, damit der Vorhang-Effekt (Schritt 7) nicht bricht. */
+.page,
+.site-footer {
+  transition: transform var(--menu-time) var(--menu-curve);
+}
+html.menu-open.menu-shifts .page,
+html.menu-open.menu-shifts .site-footer {
+  transform: translateX(calc(-1 * var(--menu-shift, 0px)));
+}

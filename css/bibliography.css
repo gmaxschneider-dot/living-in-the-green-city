@@ -1,0 +1,66 @@
+/* ==========================================================================
+   bibliography.css: nur für die Unterseite bibliography.html
+   ========================================================================== */
+
+.biblio {
+  padding-top: clamp(2.5rem, 6vh, 4rem);
+  padding-bottom: clamp(5rem, 12vh, 9rem);
+}
+
+.biblio .back {
+  margin: 0 0 clamp(3rem, 8vh, 5rem);
+}
+
+.biblio h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.6rem, 3.6vw + 1rem, 4.4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.biblio h2 {
+  margin: clamp(4rem, 9vh, 6rem) 0 1.6rem;
+  font-size: clamp(2rem, 2.4vw + 1rem, 3rem);
+}
+
+/* Literaturliste: APA mit hängendem Einzug (erste Zeile ragt nach links) */
+ul.refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul.refs li {
+  margin: 0 0 1.1em;
+  padding-left: 2rem;
+  text-indent: -2rem;
+  overflow-wrap: anywhere;
+}
+
+/* Der Eintrag, zu dem man per Quellenlink gesprungen ist: Lime-Fläche */
+ul.refs li:target {
+  background: var(--lime);
+}
+
+/* Link (DOI/URL) am Ende des Eintrags */
+ul.refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+ul.refs a:hover {
+  background: var(--lime);
+}
+ul.refs li:target a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.biblio .back .more-link {
+  padding-left: 0;
+}
+
+/* Ankersprünge (Literaturangabe, KI-Erklärung, Impressum): etwas Luft über dem Ziel */
+.biblio [id] {
+  scroll-margin-top: 2rem;
+}

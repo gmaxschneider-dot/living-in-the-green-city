@@ -1,0 +1,20 @@
+/* ==========================================================================
+   pixels.css: Zeichenfläche der Pixelspur (die Logik steht in js/pixels.js)
+   --------------------------------------------------------------------------
+   Eine feste Fläche über dem Fenster, hinter dem Text: Hintergründe liegen
+   darunter, aller Text hat z-index 2 und liegt darüber. Sie fängt keine Klicks ab.
+   ========================================================================== */
+.pixel-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.2s linear 0.6s;   /* nach dem Menü erst wieder einblenden, wenn die Seite zurückgeglitten ist */
+}
+/* Bei offenem Menü ist die Pixelfläche weg (die Seite verschiebt sich, die Fläche nicht) */
+html.menu-open .pixel-trail {
+  opacity: 0;
+  transition: none;
+}

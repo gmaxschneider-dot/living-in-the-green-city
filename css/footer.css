@@ -1,0 +1,66 @@
+/* ==========================================================================
+   footer.css: Footer mit Vorhang-Effekt (die Logik steht in js/footer.js)
+   --------------------------------------------------------------------------
+   Der Footer steht fest am unteren Fensterrand, HINTER dem Inhalt. Der Inhalt (.page) ist
+   undurchsichtig und endet darüber. Scrollt man ans Ende, rutscht der Inhalt nach oben weg
+   und der Footer kommt wie hinter einem Vorhang hervor.
+
+   Die Klasse html.curtain setzt js/footer.js. Ohne sie (kein JS, Bewegung reduzieren,
+   Fenster zu niedrig) steht der Footer ganz normal am Seitenende, ohne Effekt.
+   ========================================================================== */
+
+/* Grosser gestaffelter Titel im Footer: gleiche Typografie wie im Einstieg, kleiner */
+.site-footer .footer-title {
+  margin: 0 0 clamp(1.6rem, 4vh, 2.6rem);
+  width: max-content;
+  font-family: var(--font-title);
+  font-stretch: var(--title-stretch);
+  font-weight: var(--title-weight);
+  font-size: min(6.2vw, 9.8vh);
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+  word-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.site-footer .footer-title .line {
+  display: block;
+}
+/* "IN THE" eingerückt wie im Einstieg (19 % der Blockbreite, Block = ca. 5 em) */
+.site-footer .footer-title .line--2 {
+  margin-left: 0.95em;
+}
+@media (max-width: 900px) {
+  .site-footer .footer-title { font-size: 13vw; }
+}
+
+/* ---------- Vorhang ---------- */
+html.curtain .site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;          /* hinter dem Inhalt */
+}
+/* Platz am Seitenende: genau so hoch wie der Footer (misst js/footer.js) */
+html.curtain body {
+  padding-bottom: var(--footer-h, 0px);
+  isolation: isolate;   /* nötig, damit die Footer-Links klickbar sind: sonst liegt der Footer (z-index -1) hinter
+                           dem body und dessen leere Fläche fängt alle Klicks ab */
+}
+/* Der Inhalt muss undurchsichtig sein, sonst schaut der Footer durch */
+html.curtain .page {
+  background: var(--paper);
+}
+/* Innenleben des Footers: js/footer.js verschiebt es leicht (Parallax) */
+html.curtain .site-footer .footer-inner {
+  will-change: transform;
+}
+
+/* Etwas kompakter als der Einstiegsscreen, damit der Footer höchstens ca. 75 % der Fensterhöhe braucht */
+.site-footer {
+  padding-block: clamp(2.2rem, 6vh, 3.8rem);
+}
+.site-footer .footer-inner {
+  max-width: 60rem;
+}

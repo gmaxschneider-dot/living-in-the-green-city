@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="doc-title">References – Living in the Green City</title>
+  <meta name="description" content="Portfolio page for the module GEO 361 Critical Urban Studies at the University of Zurich (UZH). It examines whether cooperative and municipal housing can prevent green gentrification in Zurich.">
+  <meta property="og:title" content="Living in the Green City">
+  <meta property="og:description" content="Can cooperative and municipal housing prevent green gentrification in Zurich?">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Alle Pfade sind RELATIV (kein Schrägstrich am Anfang), sonst bricht es auf GitHub Pages. -->
+  <!-- Schriften vorladen: Titel (Archivo) und Fliesstext (Public Sans) sofort sichtbar, ohne kurzes Aufblitzen der Ersatzschrift.
+       Pfade relativ. "crossorigin" ist bei Schriften Pflicht, sonst lädt der Browser sie doppelt.
+       Space Mono absichtlich nicht: wird erst für Menü und Labels gebraucht, nicht im ersten Bild. -->
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/bibliography.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+  <div class="page">
+    <main id="content" class="column biblio">
+      <p class="back"><a class="more-link" href="index.html"><svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M28 8H3M11 1L2 8L11 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg> <span data-t="back">Back to the text</span></a></p>
+
+      <!-- Die Liste wird von js/bibliography.js aus data/sources.js gebaut (einzige Datenquelle). -->
+      <h1 data-t="references">References</h1>
+      <ul class="refs" id="refs-references"></ul>
+      <noscript><p>This list needs JavaScript. The sources are also stored in data/sources.js.</p></noscript>
+
+      <h2 id="legal-sources" data-t="legal">Legal sources</h2>
+      <ul class="refs" id="refs-legal"></ul>
+
+      <!-- AI STATEMENT: erster Absatz unverändert aus dem Word-Dokument (Anhang A.7) -->
+      <h2 id="ai-statement" data-t="ai-title">AI Statement</h2>
+      <p data-t="ai-1">In the preparation of this text, AI tools were used exclusively for supporting tasks: Scopus AI (2026) assisted with the initial literature search, DeepL (2026) provided machine translation of my own German drafts into English, and Claude AI (Sonnet 5.5, 2026) helped with the linguistic smoothing and stylistic refinement of my own formulations. All text parts supported by AI have been checked by me, the author of this text, and I take full responsibility for the final content.</p>
+      <p data-t="ai-2">The website is based on my own concept and design. The code was written with Claude (Anthropic, 2026), which also translated the German version of this website from the English text.</p>
+
+      <!-- IMPRESSUM UND DATENSCHUTZ -->
+      <h2 id="legal-notice" data-t="legal-title">Legal notice and privacy</h2>
+      <p data-t="legal-1"><strong>Responsible for this website:</strong> Max Schneider, Zurich, Switzerland. Contact: <a href="https://www.linkedin.com/in/max-schneider-598aa2255/" rel="noopener noreferrer" target="_blank">LinkedIn</a>. This is a non-commercial student project. It expresses my own views and is not an official publication of the University of Zurich.</p>
+      <p data-t="legal-2"><strong>Copyright:</strong> Text and design © 2026 Max Schneider. Rights to the cited works remain with their authors and publishers. The fonts Archivo, Public Sans and Space Mono are used under the SIL Open Font License. I have no influence on the content of linked external websites.</p>
+      <p data-t="legal-3"><strong>Privacy:</strong> I use no cookies, no analytics and no tracking. Your language choice is stored only in your own browser. The website is hosted on GitHub Pages (GitHub, Inc., USA). GitHub logs and stores the IP addresses of visitors for security purposes, so this data may be processed in the USA. Details are in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub privacy statement</a>.</p>
+    </main>
+  </div>
+
+  <!-- FOOTER: liegt per Vorhang-Effekt hinter dem Inhalt (css/footer.css, js/footer.js) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- Titel nochmals gross, nur Dekoration (kein zweites h1) -->
+      <p class="footer-title" aria-hidden="true"><span class="line line--1" data-t="hero-1">Living</span><span class="line line--2" data-t="hero-2">in the</span><span class="line line--3" data-t="hero-3">Green City</span></p>
+      <div class="footer-columns">
+        <div class="footer-about">
+          <p class="footer-name">Max Schneider</p>
+          <p data-t="footer-project">Portfolio page for the module GEO 361 Critical Urban Studies at the University of Zurich (UZH). It examines whether cooperative and municipal housing can prevent green gentrification in Zurich.</p>
+        </div>
+        <!-- Pfeil nach rechts = auf dieser Website, Pfeil schräg nach oben = externe Seite (neuer Tab) -->
+        <ul class="footer-links">
+          <li><a href="bibliography.html"><span data-t="footer-references">References</span> <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M0 8H25M17 1L26 8L17 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+          <li><a href="bibliography.html#ai-statement"><span data-t="footer-ai-link">AI statement</span> <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M0 8H25M17 1L26 8L17 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+          <li><a href="bibliography.html#legal-notice"><span data-t="footer-legal-link">Legal notice &amp; privacy</span> <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M0 8H25M17 1L26 8L17 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+          <li><a href="https://github.com/gmaxschneider-dot/living-in-the-green-city" rel="noopener noreferrer" target="_blank"><span>GitHub</span> <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 14L14 2M4 2H14V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/max-schneider-598aa2255/" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span> <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 14L14 2M4 2H14V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        </ul>
+      </div>
+      <p class="ai-line" data-t="footer-ai">© 2026 Max Schneider, concept and design. Code written with Claude, which also translated the German version.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== DEUTSCHE FASSUNG ====================
+       Unsichtbar, bis der Schalter EN/DE umgelegt wird (js/lang.js). So pflegst du sie:
+       Jedes Element hier gehört zum englischen Element mit demselben data-t="...".
+       Den deutschen Text direkt hier ändern. Quellenverweise funktionieren genau wie im englischen Text.
+       Fehlt ein Schlüssel hier, bleibt an der Stelle der englische Text stehen. -->
+  <template id="text-de">
+    <p data-t="doc-title">Literatur – Leben in der grünen Stadt</p>
+    <span data-t="hero-1">Leben</span>
+    <span data-t="hero-2">in der</span>
+    <span data-t="hero-3">grünen Stadt</span>
+    <span data-t="back">Zurück zum Text</span>
+    <h1 data-t="references">Literatur</h1>
+    <h2 data-t="legal">Rechtsquellen</h2>
+    <h2 data-t="ai-title">KI-Erklärung</h2>
+    <p data-t="ai-1">Bei der Erarbeitung dieses Textes wurden KI-Werkzeuge ausschliesslich für unterstützende Aufgaben eingesetzt: Scopus AI (2026) half bei der ersten Literatursuche, DeepL (2026) übersetzte meine eigenen deutschen Entwürfe maschinell ins Englische, und Claude AI (Sonnet 5.5, 2026) half bei der sprachlichen Glättung und stilistischen Überarbeitung meiner eigenen Formulierungen. Alle mit KI-Unterstützung entstandenen Textteile habe ich als verfassende Person dieses Textes überprüft, und ich übernehme die volle Verantwortung für den endgültigen Inhalt.</p>
+    <p data-t="ai-2">Die Website beruht auf meinem eigenen Konzept und meiner eigenen Gestaltung. Der Code wurde mit Claude (Anthropic, 2026) geschrieben, das auch die deutsche Fassung dieser Website aus dem Englischen übersetzt hat.</p>
+    <h2 data-t="legal-title">Impressum und Datenschutz</h2>
+    <p data-t="legal-1"><strong>Verantwortlich für diese Website:</strong> Max Schneider, Zürich, Schweiz. Kontakt: <a href="https://www.linkedin.com/in/max-schneider-598aa2255/" rel="noopener noreferrer" target="_blank">LinkedIn</a>. Dies ist ein nicht kommerzielles Studienprojekt. Es gibt meine eigene Sicht wieder und ist keine offizielle Publikation der Universität Zürich.</p>
+    <p data-t="legal-2"><strong>Urheberrecht:</strong> Text und Gestaltung © 2026 Max Schneider. Die Rechte an den zitierten Werken bleiben bei ihren Autorinnen, Autoren und Verlagen. Die Schriften Archivo, Public Sans und Space Mono werden unter der SIL Open Font License verwendet. Auf den Inhalt verlinkter externer Websites habe ich keinen Einfluss.</p>
+    <p data-t="legal-3"><strong>Datenschutz:</strong> Ich verwende keine Cookies, keine Analysedienste und kein Tracking. Deine Sprachwahl wird nur in deinem eigenen Browser gespeichert. Die Website liegt bei GitHub Pages (GitHub, Inc., USA). GitHub protokolliert und speichert die IP-Adressen der Besuchenden aus Sicherheitsgründen, diese Daten können also in den USA bearbeitet werden. Einzelheiten stehen in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von GitHub</a> (Englisch).</p>
+    <p data-t="footer-project">Portfolio-Seite für das Modul GEO 361 Critical Urban Studies an der Universität Zürich (UZH). Sie untersucht, ob genossenschaftlicher und kommunaler Wohnungsbau grüne Gentrifizierung in Zürich verhindern kann.</p>
+    <span data-t="footer-references">Literatur</span>
+    <span data-t="footer-ai-link">KI-Erklärung</span>
+    <span data-t="footer-legal-link">Impressum &amp; Datenschutz</span>
+    <p data-t="footer-ai">© 2026 Max Schneider, Konzept und Gestaltung. Der Code wurde mit Claude geschrieben, das auch die deutsche Fassung übersetzt hat.</p>
+  </template>
+
+  <script>if (window.Lang) Lang.init();</script>
+  <script src="data/sources.js"></script>
+  <script src="js/bibliography.js"></script>
+  <script src="js/footer.js"></script>
+</body>
+</html>

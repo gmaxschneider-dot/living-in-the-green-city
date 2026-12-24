@@ -1,0 +1,30 @@
+/* ==========================================================================
+   progress.css: Lesefortschritt (die Logik steht in js/progress.js)
+   --------------------------------------------------------------------------
+   Ein 3 px hoher Lime-Balken am oberen Fensterrand. Flache Fläche, kein Verlauf,
+   kein Schatten, keine Beschriftung. Im Einstieg unsichtbar, ab dem Problem
+   Statement wächst er von links bis zum Ende von "Conclusion".
+   Liegt unter Menü-Knopf (60), Menü (50), Klickfläche daneben (40) und Quellen-Pop-up (45).
+   ========================================================================== */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: 3px;
+  background: var(--lime);
+  pointer-events: none;
+  transform: scaleX(0);         /* js/progress.js setzt den Wert (0 bis 1) */
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+/* Ab dem Problem Statement sichtbar */
+.reading-progress.is-visible {
+  opacity: 1;
+}
+/* "Bewegung reduzieren": ohne Übergang ein- und ausblenden */
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { transition: none; }
+}

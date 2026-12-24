@@ -1,0 +1,74 @@
+/* ==========================================================================
+   layout.css: Textspalte, Ränder, Abschnitte
+   --------------------------------------------------------------------------
+   Der Fliesstext steht nie über die volle Breite, sondern in einer
+   zentrierten Spalte. Links und rechts bleiben je ca. 25 % des Fensters frei
+   (dort lebt später die Pixelspur der Maus).
+   ========================================================================== */
+
+/* Textspalte: halbe Fensterbreite, aber höchstens --col-max (640 px).
+   Auf einem 1280-px-Laptop: 640 px Spalte, je 320 px (25 %) Rand.
+   Auf einem 1920-px-Monitor: bleibt bei 640 px, die Ränder werden grösser. */
+.column {
+  width: min(var(--col-max), 50vw);
+  margin-inline: auto;
+}
+
+/* Unter 900 px Fensterbreite (Tablet, Handy): normale Ränder statt 25 % */
+@media (max-width: 900px) {
+  .column {
+    width: auto;
+    margin-inline: var(--gutter);
+  }
+}
+
+/* ---------- Blocksatz im reinen Text ----------
+   Alle Fliesstext-Absätze (auch Instrumentenliste, AI Statement).
+   Mit automatischer Silbentrennung (lang="en"), damit keine grossen Lücken entstehen.
+   Überschriften, Literaturliste und Footer bleiben linksbündig. */
+main p,
+main ol.instruments li {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;          /* ältere Safari-Versionen (iPhone) trennen nur mit Präfix */
+  hyphens: auto;
+  /* Wörter ab 6 Buchstaben trennen, mind. 3 vor und 3 nach dem Strich (vorher 9 4 4: zu wenig
+     Trennungen, im Blocksatz auf dem Handy entstanden grosse Wortlücken).
+     Gilt in Chrome, Edge und Firefox; Safari ignoriert die Angabe und nutzt eigene Regeln. */
+  hyphenate-limit-chars: 6 3 3;
+}
+
+/* ---------- Abschnitte ---------- */
+:root {
+  --section-pad: clamp(5rem, 12vh, 9rem);   /* Abstand über jedem Hauptabschnitt */
+}
+.section {
+  position: relative;
+  z-index: 2;           /* Text liegt über der Pixelspur (css/pixels.css) */
+  padding-top: var(--section-pad);
+}
+
+/* Unterabschnitte (h3) unter "Critical Analysis" */
+.subsection {
+  margin-top: clamp(4.5rem, 10vh, 7rem);
+}
+
+/* Ankersprünge: oben etwas Luft lassen (später Platz für Menü-Knopf) */
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+/* Handy und Tablet: Unterabschnitte haben keinen Innenabstand oben, ihr Titel (h3) stünde
+   nach einem Ankersprung bei 1.5rem, also hinter dem fixierten Menü-Knopf (oben rechts, unterer Rand bei ca. 3.9rem).
+   Hauptabschnitte brauchen das nicht: ihr Titel steht wegen --section-pad ohnehin weit genug unten. */
+@media (max-width: 900px) {
+  .subsection[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Ende des Haupttextes, vor dem Footer */
+.article-end {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(5rem, 12vh, 9rem);
+}

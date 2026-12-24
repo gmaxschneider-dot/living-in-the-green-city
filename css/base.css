@@ -1,0 +1,159 @@
+/* ==========================================================================
+   base.css: Schriften, Farben, Grössen (Variablen), Reset, Grundtypografie
+   --------------------------------------------------------------------------
+   Hier stellst du Farben, Schriften und Textgrösse an EINER Stelle ein
+   (Block ":root" ganz unten in diesem Abschnitt).
+   Regeln aus dem Konzept: keine Rahmen, keine Schatten, keine runden Ecken.
+   ========================================================================== */
+
+/* ---------- Schriften (selbst gehostet, Lizenz: SIL Open Font License) ----------
+   Pfade sind RELATIV zu dieser CSS-Datei (../fonts/...). Nicht ändern,
+   sonst bricht es auf GitHub Pages. */
+
+/* Archivo: variable Schrift mit Breitenachse (62-125 %) und Gewicht (100-900). */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Public Sans: variable Schrift, nur Gewicht (100-900). Fliesstext. */
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Space Mono: zwei feste Schnitte (normal und fett). Labels, Menü, Details. */
+@font-face {
+  font-family: "Space Mono";
+  src: url("../fonts/space-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("../fonts/space-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variablen (hier wird eingestellt) ---------- */
+:root {
+  /* Farben */
+  --lime: #B3CF38;      /* Akzent: nur Flächen, Pixel, Markierung, Hover. NIE Textfarbe. */
+  --ink: #000000;       /* Textfarbe */
+  --paper: #ffffff;     /* Hintergrund */
+
+  /* Schriften (austauschbar: nur hier ändern, falls die Schriftwahl wechselt) */
+  --font-title: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Titelschrift: Breite 75 % = "Condensed", 62 % = noch schmaler. Gewicht 800-900. */
+  --title-stretch: 75%;
+  --title-weight: 900;
+
+  /* Fliesstext: ca. 18-20 px auf dem Laptop, grosszügige Zeilenhöhe */
+  --text-size: clamp(17px, 15.5px + 0.22vw, 20px);
+  --text-leading: 1.6;
+
+  /* Textspalte: höchstens 640 px breit (ergibt ca. 60-75 Zeichen pro Zeile) */
+  --col-max: 640px;
+  /* Normaler Seitenrand auf kleinen Bildschirmen */
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  /* Linke Kante von Hero und Screen 2 (ca. 16 % der Fensterbreite) */
+  --edge-left: 16vw;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;   /* überall rechtwinklig */
+  box-shadow: none;   /* nirgends ein Schatten */
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--text-size);
+  line-height: var(--text-leading);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Wer "Bewegung reduzieren" eingestellt hat: kein sanftes Scrollen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Textmarkierung: Lime mit schwarzem Text ---------- */
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+/* Auf Lime-Flächen wäre eine Lime-Markierung unsichtbar: dort ist sie weiss mit schwarzem Text.
+   Neue Lime-Fläche? Hier den Selektor ergänzen. */
+.hero-screen--1::selection, .hero-screen--1 ::selection,
+.site-footer::selection, .site-footer ::selection,
+.source-drawer::selection, .source-drawer ::selection,
+.menu a.is-active::selection, .menu a.is-active ::selection,
+a.cite:hover::selection,
+ul.refs li:target::selection, ul.refs li:target ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- Tastatur-Fokus: nur sichtbar, wenn man mit Tab navigiert ---------- */
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  background: var(--lime);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Grundtypografie ---------- */
+p {
+  margin: 0 0 1.15em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Titel-Schriften: Archivo, schmal und fett, Versalien */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-stretch: var(--title-stretch);
+  font-weight: var(--title-weight);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+h2, h3 {
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+
+a {
+  color: inherit;
+}

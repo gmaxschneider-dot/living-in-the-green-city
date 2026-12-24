@@ -1,0 +1,139 @@
+/* ==========================================================================
+   hero.css: Einstieg (Screen 1 und Screen 2)
+   --------------------------------------------------------------------------
+   Statische Grundform. Parallax der Titelzeilen und der Übergang zur Leitfrage
+   steuert js/parallax.js, das Einlaufen beim Öffnen steuern js/intro.js und css/intro.css.
+
+   Alle Positionen sind proportional (vw / vh), nie feste Pixel, damit die
+   Staffelung bei jeder Fenstergrösse stimmt.
+   ========================================================================== */
+
+:root {
+  /* Schriftgrösse des Titels. Wird so gewählt, dass "GREEN CITY" von ca. 16 %
+     bis ca. 90 % der Fensterbreite läuft (Feinabstimmung im Browser). */
+  --hero-size: min(14.85vw, 24vh);
+  /* Breite des Titelblocks: bei Standardformat 16 % bis 90 % der Fensterbreite (= 74 %).
+     Auf sehr breiten Fenstern (z. B. 16:9) begrenzt die Höhe (24vh), damit das untere Drittel frei bleibt.
+     Der Block ist ca. 4.98-mal so breit wie die Schriftgrösse. */
+  --hero-block: calc(var(--hero-size) * 4.98);
+}
+
+/* ---------- Screen 1: Lime, grosser gestaffelter Titel ---------- */
+.hero-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero-screen--1 {
+  background: var(--lime);
+}
+
+.hero-title {
+  position: absolute;
+  z-index: 2;           /* über der Pixelspur (css/pixels.css) */
+  top: 19vh;
+  left: var(--edge-left);
+  font-size: var(--hero-size);
+  line-height: 0.88;            /* sehr knapper Zeilenabstand: der Titel wirkt als ein Block */
+  letter-spacing: -0.012em;     /* enge Laufweite */
+  word-spacing: -0.04em;        /* kleiner Wortabstand (nicht 0: die Wörter müssen getrennt bleiben) */
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+.hero-title .line {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;       /* js/parallax.js verschiebt die Zeilen beim Scrollen */
+}
+/* "IN THE" ist um ca. 19 % der Blockbreite eingerückt */
+.hero-title .line--2 {
+  margin-left: calc(var(--hero-block) * 0.19);
+}
+
+/* Scroll-Pfeil im leeren unteren Drittel: schlicht (dünne Linie, kleine Spitze), funktional, daher schwarz.
+   Er pulsiert leicht: etwas blasser und ein paar Pixel nach unten, im Wechsel. */
+.scroll-arrow {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 1.375rem);   /* waagrecht in der Mitte (halbe Klickflächenbreite abziehen) */
+  bottom: 5vh;                  /* auf Screen 1 und Screen 2 an genau derselben Stelle */
+  /* Unsichtbare Klickfläche 44 x 44 px (Touch), die Grafik darin bleibt 1.1rem breit und mittig.
+     Der Pfeil (16:40) ist bei 1.1rem Breite genau 2.75rem (44 px) hoch. */
+  display: flex;
+  justify-content: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+}
+.scroll-arrow svg {
+  display: block;
+  width: 1.1rem;
+  height: auto;
+  animation: arrow-pulse 2.4s ease-in-out infinite;
+}
+@keyframes arrow-pulse {
+  0%, 100% { opacity: 1;    transform: translateY(0); }
+  50%      { opacity: 0.35; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow svg { animation: none; }
+}
+/* Hover-Fläche nur hinter der Grafik, nicht über die ganze Klickfläche */
+.scroll-arrow:hover svg {
+  background: var(--paper);
+}
+/* Tastaturfokus: Lime-Fläche wäre auf dem Lime-Screen unsichtbar, daher schwarz */
+.scroll-arrow:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+/* ---------- Screen 2: Weiss, Forschungsfrage als Hauptelement ---------- */
+.hero-screen--2 {
+  background: var(--paper);
+  padding-top: 19vh;
+  padding-left: var(--edge-left);
+  padding-right: var(--gutter);
+}
+
+/* Die Forschungsfrage: gleiche Typografie wie der Titel (Archivo, Versalien, knapper Zeilenabstand),
+   Zeilenumbrüche von Hand gesetzt und gestaffelt eingerückt (Zick-Zack). Position wie der Titel:
+   gleicher linker Rand, gleicher Abstand von oben (Screen 2 hat 19vh Innenabstand).
+   Schriftgrösse: die längste Zeile ("CAN COOPERATIVE AND", ca. 9.5 em) füllt etwa die Blockbreite des Titels. */
+:root {
+  --rq-size: min(7.2vw, 12vh);
+  --rq-step: 1.15em;         /* Einrückung der versetzten Zeilen (in Schrifthöhen) */
+}
+.research-question {
+  position: relative;
+  z-index: 2;           /* über der Pixelspur */
+  margin: 0;
+  font-family: var(--font-title);
+  font-stretch: var(--title-stretch);
+  font-weight: var(--title-weight);
+  font-size: var(--rq-size);
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+  word-spacing: 0.04em;         /* etwas mehr Wortabstand als im Titel: die Zeilen sind länger */
+  text-transform: uppercase;
+}
+.research-question .line {
+  display: block;
+  white-space: nowrap;
+}
+/* Zick-Zack: Zeilen 2 und 4 sind eingerückt, 3 etwas weniger */
+.research-question .line--2 { margin-left: var(--rq-step); }
+.research-question .line--3 { margin-left: calc(var(--rq-step) * 0.35); }
+.research-question .line--4 { margin-left: calc(var(--rq-step) * 1.6); }
+.research-question .line--5 { margin-left: calc(var(--rq-step) * 0.6); }
+
+/* Kleine Bildschirme: normale Ränder */
+@media (max-width: 900px) {
+  :root { --edge-left: var(--gutter); --hero-block: calc(100vw - 2 * var(--gutter)); }
+  .hero-title { --hero-size: 16.5vw; }
+  .hero-screen--2 { padding-top: 14vh; }
+  :root { --rq-size: 9.4vw; --rq-step: 0.9em; }
+}

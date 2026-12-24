@@ -1,0 +1,124 @@
+/* ==========================================================================
+   lang.css: Sprachschalter EN / DE und Pixel-Übergang (die Logik steht in js/lang.js)
+   --------------------------------------------------------------------------
+   Nur Text, keine Flächen: aktive Sprache fett und schwarz, die andere normal und grau.
+   ========================================================================== */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  --lang-muted: #4a4a4a;   /* mind. 4.5:1 auf Weiss und auf Lime (Footer) */
+}
+.lang-switch button {
+  min-width: 2.75rem;      /* unsichtbare Klickfläche 44 px, gut mit dem Finger zu treffen */
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--lang-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+/* Schrägstrich zwischen den Sprachen; die Klickflächen rücken dafür zusammen */
+.lang-switch button:first-child { text-align: right; padding-right: 0.45rem; }
+.lang-switch button:last-child { text-align: left; }
+.lang-switch button + button::before {
+  content: "/" / "";
+  margin-right: 0.45rem;
+  font-weight: 400;
+  color: var(--lang-muted);
+}
+.lang-switch button[aria-pressed="true"] {
+  color: inherit;
+  font-weight: 700;
+  cursor: default;
+}
+.lang-switch button[aria-pressed="false"]:hover { color: inherit; }
+/* Tastatur-Fokus: mit Rahmen (nur beim Navigieren mit Tab) */
+.lang-switch button:focus-visible {
+  background: none;
+  text-decoration: none;
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+
+/* ---------- Fixiert oben links, ab der Forschungsfrage ---------- */
+.lang-switch--fixed {
+  position: fixed;
+  top: 1.075rem;           /* auf einer Linie mit dem Menü-Knopf */
+  left: 0.5rem;            /* der Text beginnt so weit vom Rand wie der Menü-Knopf rechts */
+  z-index: 35;             /* unter Drawer und Menü */
+  transition: opacity 0.3s ease, visibility 0s;
+}
+/* Titelbild, Menü offen, oder Handy im Lesetext (js/lang.js): ausgeblendet */
+.lang-switch--fixed.is-hidden,
+html.menu-open .lang-switch--fixed {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+/* Literaturseite auf dem Handy: rechts neben dem Rücklink, scrollt mit der Seite weg */
+@media (max-width: 900px) {
+  .lang-switch--fixed { left: calc(var(--gutter) - 1.25rem); }   /* bündig mit dem Text */
+  body:has(> .page > .biblio) .lang-switch--fixed { position: absolute; left: auto; right: 1rem; }
+}
+
+/* ---------- Im Menü (schwarze Fläche) ---------- */
+.lang-switch--menu {
+  margin: 1.8rem 0 0 1rem;   /* bündig mit den Menüpunkten */
+  color: var(--paper);
+  --lang-muted: #b5b5b5;
+}
+
+/* ---------- Pixel-Übergang ---------- */
+.lang-wipe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 65;             /* über allem, auch über Schalter und Menü-Knopf */
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* ---------- Laden auf Deutsch: kein kurzes Aufblitzen des englischen Texts ----------
+   Sicherheitsnetz: nach 3 s ist der Text in jedem Fall sichtbar. */
+html.lang-wait body {
+  visibility: hidden;
+  animation: lang-failsafe 0.01s linear 3s forwards;
+}
+@keyframes lang-failsafe { to { visibility: visible; } }
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch--fixed,
+  .lang-switch--fixed.is-hidden,
+  html.menu-open .lang-switch--fixed { transition: none; }
+}
+
+/* ---------- Deutsche Titel ----------
+   "GRÜNEN STADT" und "KÖNNEN GENOSSENSCHAFTEN" sind länger als die englischen Zeilen: Die Schrift ist so viel
+   kleiner, dass die Blöcke gleich breit laufen wie im Englischen. Der Zeilenabstand ist grösser, damit die
+   Punkte von Ä, Ö und Ü die Zeile darüber nicht berühren. */
+html[lang="de"] {
+  --hero-size: min(11.55vw, 20vh);
+  --hero-block: calc(var(--hero-size) * 6.4);
+  --rq-size: min(5.7vw, 10.2vh);
+}
+html[lang="de"] .hero-title,
+html[lang="de"] .research-question,
+html[lang="de"] .footer-title {
+  line-height: 1.04;
+}
+/* Lange deutsche Wörter ("FORSCHUNGSPROBLEM", "HERAUSFORDERUNGEN") müssen in die Spalte passen */
+html[lang="de"] .section h2 { font-size: min(3.85rem, 4.8vw); }
+@media (max-width: 900px) {
+  html[lang="de"] .section h2 { font-size: min(clamp(2.6rem, 3.6vw + 1rem, 4.4rem), 8.4vw); }
+  html[lang="de"] .subsection h3 { font-size: min(clamp(2rem, 2.4vw + 1rem, 3rem), 7.8vw); }
+  html[lang="de"] { --hero-block: calc(100vw - 2 * var(--gutter)); --rq-size: 6.8vw; }
+  html[lang="de"] .hero-title { --hero-size: 12.8vw; }
+}
